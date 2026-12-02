@@ -1,38 +1,47 @@
-document.querySelector('body').addEventListener('click', () => {
-    CloseDropList();
-});
-
-
-
 
 
 //================= Drop list ==============================
-function CloseDropList() {
-    var elements = document.querySelectorAll('.drop-show');
-    elements.forEach(function (e) {
-        e.classList.remove('drop-show');
-        e.classList.add('drop-hide');
+window.SLVZDropDown = {
+    Open: function (el) {
+        setTimeout(function () {
+            var element = el.parentElement.querySelectorAll('.slvz-drop-down-list, .slvz-overflow-menu-list');
 
-        var arrow = e.parentElement.querySelector('.slvz-arrow');
-        if (arrow) {
-            arrow.style.transform = "rotate(0)";
+            var _svg = el.querySelector('.slvz-arrow');
+            if (_svg != null) _svg.style.transform = "rotate(90deg)";
+
+            element.forEach((e) => {
+                if (e.classList.contains('drop-hide')) e.classList.remove('drop-hide');
+                e.classList.add('drop-show');
+            });
+        }, 50);
+    },
+
+    OpenSub: function (el) {
+        var element = el.querySelector('.slvz-sub-menu');
+        if (element.classList.contains('drop-hide')) element.classList.remove('drop-hide');
+        element.classList.add('drop-show');
+    },
+
+    CancelAll: function () {
+        var el = document.activeElement;
+        if (el != null && el.getAttribute) {
+            var ignore = el.getAttribute('slvz-ignore');
+            if (ignore == 'true') return;
         }
-    });
-}
-function OpenDropList(el) {
-    setTimeout(function () {
-        var element = el.parentElement.querySelectorAll('.slvz-drop-down-list, .slvz-overflow-menu-list');
-        element.forEach((e) => {
-            var arrow = el.querySelector('.slvz-arrow');
-            if (arrow) {
-                arrow.style.transform = "rotate(90deg)";
-            }
 
-            e.classList.remove('drop-hide');
-            e.classList.add('drop-show');
+        var elements = document.querySelectorAll('.drop-show');
+        elements.forEach(function (e) {
+            var _svg = e.parentElement.querySelector('.slvz-arrow');
+            if (_svg != null) _svg.style.transform = "rotate(0deg)";
+
+            if (e.classList.contains('drop-show')) e.classList.remove('drop-show');
+            e.classList.add('drop-hide');
         });
-    }, 50);
-}
+    }
+};
+document.addEventListener('click', function () {
+    SLVZDropDown.CancelAll();
+});
 
 
 

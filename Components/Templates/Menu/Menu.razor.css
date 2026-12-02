@@ -52,3 +52,8 @@ main {
     height: 35px;
     font-family: var(--font-light);
 }
+
+.slvz-icon svg {
+    height: 15px;
+    width: 15px;
+}

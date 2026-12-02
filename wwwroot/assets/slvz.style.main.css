@@ -283,7 +283,7 @@
     height: 100%;
     border-radius: 10px;
     flex:1;
-    padding: 0 5px 0 5px;
+    padding: 0 10px;
 }
 .slvz-drop-down-body span {
     position: relative;
@@ -325,7 +325,21 @@
 .slvz-drop-down-list .slvz-button.default{
     background-color:transparent;
 }
-
+.slvz-drop-down .slvz-sub-menu {
+    position: absolute;
+    background-color: var(--card-background);
+    box-shadow: var(--card-shadow);
+    border-radius: var(--card-radius);
+    height: fit-content;
+    min-width: 120px;
+    left: calc(100% + 10px);
+    top: 0;
+    z-index: 2;
+    padding: 5px;
+    gap: 5px;
+    flex-direction: column;
+    border-radius: 20px;
+}
 
 
 
@@ -375,7 +389,21 @@
 .slvz-overflow-menu-list .slvz-button.default {
     background-color: transparent;
 }
-
+.slvz-overflow-menu .slvz-sub-menu {
+    position: absolute;
+    background-color: var(--card-background);
+    box-shadow: var(--card-shadow);
+    border-radius: var(--card-radius);
+    height: fit-content;
+    min-width: 120px;
+    left: calc(100% + 10px);
+    top: 0;
+    z-index: 2;
+    padding: 5px;
+    gap: 5px;
+    flex-direction: column;
+    border-radius: 20px;
+}
 
 
 
